@@ -5,14 +5,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { URL } = require('node:url');
-const QRCode = require('./vendor/QRCode');
-const QRErrorCorrectLevel = require('./vendor/QRCode/QRErrorCorrectLevel');
+const QRCode = require('./index');
+const QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
 const { createDeck } = require('./questions');
 
 const rooms = new Map();
 const rateBuckets = new Map();
 const PORT = Number(process.env.PORT || 3000);
-const PUBLIC_ROOT = path.join(__dirname, 'public');
+const PUBLIC_ROOT = __dirname;
 const MAX_PLAYERS = 50;
 const CATEGORIES = ['Grammar', 'Vocabulary', 'Idioms', 'Reading', 'Mixed'];
 const LEVELS = ['Easy', 'Medium', 'Hard'];
